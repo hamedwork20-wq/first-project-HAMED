@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مستر حامد — برمجة وذكاء اصطناعي</title>
+<meta name="description" content="تطبيق مستر حامد: فيديوهات الوحدة الأولى، امتحانات الوحدات، بنوك الأسئلة، وكل اللينكات في مكان واحد.">
+<meta name="theme-color" content="#0B1A2B">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مستر حامد">
+<link rel="preload" href="./fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true">م.ح</span>
+        <div class="brand-text">
+            <p class="brand-name">مستر حامد</p>
+            <p class="brand-sub">برمجة وذكاء اصطناعي · ٢ ثانوي بكالوريا</p>
+        </div>
+    </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام التطبيق">
+    <a class="tab" href="#/home" data-tab="home">الرئيسية</a>
+    <a class="tab" href="#/videos" data-tab="videos">الفيديوهات</a>
+    <a class="tab" href="#/exams" data-tab="exams">الامتحانات</a>
+    <a class="tab" href="#/quiz" data-tab="quiz">امتحن نفسك</a>
+    <a class="tab" href="#/banks" data-tab="banks">بنوك الأسئلة</a>
+    <a class="tab" href="#/contact" data-tab="contact">تواصل</a>
+    <a class="tab" href="#/links" data-tab="links">كل اللينكات</a>
+</nav>
+
+<main id="view">
+    <section class="panel" id="panel-home" hidden>
+        <h2 class="panel-title">كل شغلك في مكان واحد</h2>
+        <p class="panel-intro">أهلاً يا مستر حامد. من هنا تفتح الفيديوهات، الامتحانات، بنوك الأسئلة، وكل لينكات الطلبة في دوسة واحدة.</p>
+        <div class="hero-actions">
+            <a class="btn btn-gold" href="#/videos">الفيديوهات</a>
+            <a class="btn btn-ghost" href="#/quiz">امتحن نفسك</a>
+        </div>
+        <div class="tiles" id="home-tiles"></div>
+    </section>
+
+    <section class="panel" id="panel-videos" hidden>
+        <h2 class="panel-title">خطة إنقاذ الوحدة الأولى</h2>
+        <p class="panel-intro">سلسلة مراجعة للوحدة الأولى: خمس حلقات، حوالي ثلاث ساعات ونص. كل حلقة تشرح جزء، والطالب يحل عليه على طول.</p>
+        <div class="list" id="videos-list"></div>
+        <p class="callout">الحلقات لسه بتتسجل. أول ما تترفع على يوتيوب، لينك كل حلقة يظهر مكان «قريب» هنا.</p>
+    </section>
+
+    <section class="panel" id="panel-exams" hidden>
+        <h2 class="panel-title">امتحانات الوحدات</h2>
+        <p class="panel-intro">امتحانات بتصحيح فوري، وكل سؤال معاه سطر الكتاب ورقم الصفحة.</p>
+        <div id="exams-body"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz" hidden>
+        <h2 class="panel-title">امتحن نفسك</h2>
+        <p class="panel-intro">بنك أسئلة الدرس الأول كامل، بنماذج الإجابة، وتحليل لمستواك بعد الامتحان.</p>
+        <div id="quiz-body"></div>
+    </section>
+
+    <section class="panel" id="panel-banks" hidden>
+        <h2 class="panel-title">بنوك الأسئلة</h2>
+        <p class="panel-intro">كل وحدة بصفحتها: شرح الدرس، مثال محلول، وبنك تدريبات بعد كل جزء.</p>
+        <div id="banks-body"></div>
+    </section>
+
+    <section class="panel" id="panel-contact" hidden>
+        <h2 class="panel-title">تواصل</h2>
+        <p class="panel-intro">للاستفسارات وحجز المجموعات، كلمني على واتساب.</p>
+        <div id="contact-body"></div>
+    </section>
+
+    <section class="panel" id="panel-links" hidden>
+        <h2 class="panel-title">كل اللينكات</h2>
+        <p class="panel-intro">نفس صفحة اللينكات بتاعتك، بالمرحلة والمادة. دوس «افتح» أو انسخ اللينك وابعته للطلبة.</p>
+        <div id="links-body"></div>
+    </section>
+</main>
+
+<footer class="app-footer">
+    <p>مستر حامد · برمجة وذكاء اصطناعي</p>
+    <p class="app-footer-note">التطبيق بيشتغل من غير نت للواجهة، واللينكات بتفتح على النت.</p>
+</footer>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
