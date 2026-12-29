@@ -40,6 +40,8 @@
         <h2 class="panel-title" id="home-title">كل شغلك في مكان واحد</h2>
         <p class="panel-intro" id="home-intro">أهلاً بيك. كل حاجة خاصة بصفك هنا.</p>
 
+        <div id="install-hint"></div>
+        <div id="qr-card"></div>
         <div id="home-progress"></div>
         <div id="home-tracks"></div>
 
@@ -49,7 +51,6 @@
         </div>
 
         <div class="list" id="home-featured"></div>
-        <div id="install-hint"></div>
     </section>
 
     <section class="panel" id="panel-lessons" hidden>
@@ -72,8 +73,10 @@
     <section class="panel" id="panel-videos" hidden>
         <h2 class="panel-title">خطة إنقاذ الوحدة الأولى</h2>
         <p class="panel-intro">سلسلة مراجعة للوحدة الأولى: خمس حلقات، حوالي ثلاث ساعات ونص. كل حلقة تشرح جزء، والطالب يحل عليه على طول.</p>
+        <div id="videos-status"></div>
         <div class="list" id="videos-list"></div>
-        <p class="callout">الحلقات لسه بتتسجل. أول ما تترفع على يوتيوب، لينك كل حلقة يظهر مكان «قريب» هنا.</p>
+        <p class="callout" id="videos-callout"></p>
+        <p class="legend" id="videos-legend"></p>
     </section>
 
     <section class="panel" id="panel-links" hidden>
@@ -109,7 +112,7 @@
 
 <footer class="app-footer">
     <p>مستر حامد · برمجة وذكاء اصطناعي</p>
-    <p class="app-footer-note">التطبيق بيشتغل من غير نت للواجهة، واللينكات بتفتح على النت.</p>
+    <p class="app-footer-note">التطبيق بيشتغل من غير نت للواجهة، واللينكات اللي عليها أيقونة الشبكة بتفتح على النت.</p>
 </footer>
 
 <section class="gate" id="gate" hidden>
@@ -143,7 +146,22 @@
             <button class="btn btn-gold" id="sheet-save" type="button">احفظ</button>
             <button class="mini mini-copy" id="sheet-cancel" type="button">إلغاء</button>
         </div>
+        <p class="sheet-note" id="sheet-note" role="status"></p>
+        <button class="linkish" id="sheet-pin" type="button" hidden>غيّر رمز المستر</button>
+        <button class="linkish" id="sheet-lock" type="button" hidden>اقفل وضع المستر</button>
         <button class="linkish" id="sheet-reset" type="button">امسح بياناتي من الجهاز</button>
+    </div>
+</section>
+
+<section class="sheet pin" id="pin" hidden>
+    <div class="gate-card">
+        <span class="brand-mark gate-mark" aria-hidden="true">م.ح</span>
+        <h2 class="gate-title" id="pin-title">رمز المستر</h2>
+        <p class="gate-text" id="pin-text"></p>
+        <div id="pin-fields"></div>
+        <p class="gate-error" id="pin-error" role="alert"></p>
+        <button class="btn btn-gold" id="pin-submit" type="button">تأكيد</button>
+        <button class="linkish" id="pin-cancel" type="button">رجوع</button>
     </div>
 </section>
 

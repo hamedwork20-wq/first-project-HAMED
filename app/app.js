@@ -31,12 +31,14 @@ const GROUPS = [
     { id: 'other', label: 'صفحات تانية', title: 'موقعك وخطة الشغل' }
 ];
 
+// حالة الحلقات: أول ما تخلص تسجيل حلقة، خلّي recorded: true وحط لينك اليوتيوب في url.
+// العدد اللي بيظهر في التطبيق (زي «٠ من ٥ متسجلين») بيتحسب من هنا لوحده.
 const EPISODES = [
-    { n: 1, title: 'تطور تكنولوجيا المعلومات والتحول الاجتماعى', meta: '٣٥ دقيقة تقريبًا' },
-    { n: 2, title: 'إزاي الذكاء الاصطناعي بيفكر', meta: '٢٥ دقيقة تقريبًا' },
-    { n: 3, title: 'الذكاء الاصطناعي في الحياة اليومية والصناعة', meta: '٢٠ دقيقة تقريبًا' },
-    { n: 4, title: 'القضايا الأخلاقية', meta: '٣٠ دقيقة تقريبًا' },
-    { n: 5, title: 'مراجعة ليلة الامتحان', meta: '٢٢–٢٥ دقيقة' }
+    { n: 1, title: 'تطور تكنولوجيا المعلومات والتحول الاجتماعى', meta: '٣٥ دقيقة تقريبًا', recorded: false, url: '' },
+    { n: 2, title: 'إزاي الذكاء الاصطناعي بيفكر', meta: '٢٥ دقيقة تقريبًا', recorded: false, url: '' },
+    { n: 3, title: 'الذكاء الاصطناعي في الحياة اليومية والصناعة', meta: '٢٠ دقيقة تقريبًا', recorded: false, url: '' },
+    { n: 4, title: 'القضايا الأخلاقية', meta: '٣٠ دقيقة تقريبًا', recorded: false, url: '' },
+    { n: 5, title: 'مراجعة ليلة الامتحان', meta: '٢٢–٢٥ دقيقة', recorded: false, url: '' }
 ];
 
 const TRACKS = [
@@ -89,6 +91,36 @@ function el(tag, className, text) {
     return node;
 }
 
+const ONLINE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9S9.7 5.5 12 3Z"/></svg>';
+
+const APP_URL = 'https://hamedwork20-wq.github.io/first-project-HAMED/app/';
+// كود QR متولّد محليًا للينك التطبيق، مرسوم كـ SVG من غير أي طلب خارجي.
+const QR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path d="M4 4h7v1h-7zM15 4h2v1h-2zM21 4h1v1h-1zM23 4h5v1h-5zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h3v1h-3zM18 6h1v1h-1zM23 6h4v1h-4zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h5v1h-5zM19 7h1v1h-1zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h6v1h-6zM22 8h2v1h-2zM25 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM17 9h2v1h-2zM22 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h2v1h-2zM15 11h1v1h-1zM20 11h1v1h-1zM24 11h3v1h-3zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM16 12h3v1h-3zM21 12h2v1h-2zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h2v1h-2zM9 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h1v1h-1zM7 14h6v1h-6zM14 14h7v1h-7zM22 14h1v1h-1zM24 14h3v1h-3zM29 14h2v1h-2zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h1v1h-1zM19 15h2v1h-2zM24 15h2v1h-2zM29 15h1v1h-1zM32 15h5v1h-5zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h5v1h-5zM15 16h1v1h-1zM18 16h4v1h-4zM23 16h1v1h-1zM28 16h2v1h-2zM31 16h3v1h-3zM35 16h2v1h-2zM4 17h3v1h-3zM12 17h1v1h-1zM14 17h4v1h-4zM19 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h3v1h-3zM33 17h4v1h-4zM4 18h1v1h-1zM9 18h2v1h-2zM14 18h1v1h-1zM17 18h5v1h-5zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h4v1h-4zM35 18h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM12 19h3v1h-3zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM24 19h7v1h-7zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h2v1h-2zM9 20h6v1h-6zM19 20h3v1h-3zM26 20h4v1h-4zM31 20h2v1h-2zM36 20h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM15 21h2v1h-2zM20 21h1v1h-1zM22 21h2v1h-2zM26 21h2v1h-2zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM4 22h1v1h-1zM6 22h5v1h-5zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM22 22h1v1h-1zM25 22h2v1h-2zM31 22h2v1h-2zM34 22h1v1h-1zM7 23h1v1h-1zM11 23h6v1h-6zM19 23h1v1h-1zM22 23h1v1h-1zM25 23h2v1h-2zM31 23h6v1h-6zM5 24h1v1h-1zM8 24h4v1h-4zM15 24h2v1h-2zM18 24h1v1h-1zM21 24h1v1h-1zM25 24h5v1h-5zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h4v1h-4zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h3v1h-3zM18 25h3v1h-3zM24 25h2v1h-2zM27 25h1v1h-1zM29 25h2v1h-2zM36 25h1v1h-1zM4 26h1v1h-1zM10 26h4v1h-4zM15 26h4v1h-4zM21 26h1v1h-1zM24 26h1v1h-1zM30 26h1v1h-1zM32 26h4v1h-4zM4 27h1v1h-1zM8 27h2v1h-2zM11 27h2v1h-2zM16 27h2v1h-2zM20 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM31 27h1v1h-1zM33 27h3v1h-3zM4 28h1v1h-1zM6 28h2v1h-2zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM23 28h2v1h-2zM26 28h8v1h-8zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h2v1h-2zM20 29h1v1h-1zM22 29h2v1h-2zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM14 30h4v1h-4zM19 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM19 31h2v1h-2zM22 31h2v1h-2zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h3v1h-3zM17 32h3v1h-3zM21 32h2v1h-2zM25 32h2v1h-2zM28 32h6v1h-6zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h3v1h-3zM19 33h1v1h-1zM21 33h2v1h-2zM24 33h1v1h-1zM27 33h3v1h-3zM32 33h1v1h-1zM34 33h3v1h-3zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h2v1h-2zM17 34h4v1h-4zM22 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM17 35h1v1h-1zM20 35h1v1h-1zM25 35h2v1h-2zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h1v1h-1zM16 36h1v1h-1zM18 36h1v1h-1zM20 36h2v1h-2zM24 36h1v1h-1zM27 36h2v1h-2zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="currentColor"/></svg>';
+
+function qrBox(className) {
+    const box = el('div', className);
+    box.innerHTML = QR_SVG;
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'كود QR لفتح التطبيق');
+    return box;
+}
+
+function onlineMark() {
+    const mark = el('span', 'online-mark');
+    mark.innerHTML = ONLINE_ICON;
+    mark.setAttribute('role', 'img');
+    mark.setAttribute('aria-label', 'بيفتح على النت');
+    mark.title = 'بيفتح على النت — محتاج إنترنت';
+    return mark;
+}
+
+function onlineLegend(text) {
+    const line = el('p', 'legend');
+    line.appendChild(onlineMark());
+    line.appendChild(document.createTextNode(text));
+    return line;
+}
+
 function store(key, value) {
     try {
         if (value === undefined) return window.localStorage.getItem(key);
@@ -127,9 +159,13 @@ function copyUrl(url, button) {
     }
 }
 
+// لينكات المنهج الكامل: بتتعرض كمدخل عام للوحدات، مش وحدة خامسة.
+const OVERVIEW_IDS = ['ar-full'];
+
 function linkCard(link) {
-    const card = el('article', 'card link-row');
+    const card = el('article', OVERVIEW_IDS.includes(link.id) ? 'card link-row link-overview' : 'card link-row');
     const head = el('p', 'link-head', link.name);
+    if (OVERVIEW_IDS.includes(link.id)) head.appendChild(el('span', 'chip chip-overview', 'تصفح شامل'));
     if (link.past) head.appendChild(el('span', 'chip chip-past', 'الميعاد عدّى'));
     card.appendChild(head);
     card.appendChild(el('p', 'link-detail', link.detail));
@@ -139,12 +175,15 @@ function linkCard(link) {
     open.href = link.url;
     open.target = '_blank';
     open.rel = 'noopener noreferrer';
+    open.appendChild(onlineMark());
     actions.appendChild(open);
 
-    const copy = el('button', 'mini mini-copy', 'انسخ اللينك');
-    copy.type = 'button';
-    copy.addEventListener('click', () => copyUrl(link.url, copy));
-    actions.appendChild(copy);
+    if (profile && profile.teacher) {
+        const copy = el('button', 'mini mini-copy', 'انسخ اللينك');
+        copy.type = 'button';
+        copy.addEventListener('click', () => copyUrl(link.url, copy));
+        actions.appendChild(copy);
+    }
 
     card.appendChild(actions);
     return card;
@@ -152,7 +191,7 @@ function linkCard(link) {
 
 function trackChips(host) {
     host.textContent = '';
-    if (!profile || profile.track !== 'all') return;
+    if (!profile || !profile.teacher) return;
     const row = el('div', 'chips');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'اختار الصف');
@@ -180,6 +219,7 @@ function featureCard(title, detail, actionLabel, actionHref, extra) {
     if (extra && extra.external) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
+        link.appendChild(onlineMark());
     }
     actions.appendChild(link);
     card.appendChild(actions);
@@ -206,7 +246,7 @@ function renderHome() {
         featured.appendChild(featureCard('امتحن نفسك في الدرس الأول', '٦٨ سؤال بنماذج الإجابة، وتحليل لمستواك بعد الامتحان.', 'ابدأ الامتحان', bank.url, { external: true }));
     }
 
-    featured.appendChild(featureCard('خطة إنقاذ الوحدة الأولى', 'خمس حلقات مراجعة للوحدة الأولى — لسه بتتسجل، وأول ما تترفع هتلاقي لينكاتها هنا.', 'شوف الحلقات', '#/videos'));
+    featured.appendChild(featureCard('خطة إنقاذ الوحدة الأولى', `خمس حلقات مراجعة للوحدة الأولى — ${recordedLabel()} لحد دلوقتي، وأول ما تترفع هتلاقي لينكاتها هنا.`, 'شوف الحلقات', '#/videos'));
 
     const wa = el('article', 'card link-row');
     wa.appendChild(el('p', 'link-head', 'محتاج حاجة؟ كلمني على واتساب'));
@@ -216,11 +256,58 @@ function renderHome() {
     waBtn.href = WHATSAPP;
     waBtn.target = '_blank';
     waBtn.rel = 'noopener noreferrer';
+    waBtn.appendChild(onlineMark());
     waActions.appendChild(waBtn);
     wa.appendChild(waActions);
     featured.appendChild(wa);
 
+    renderQrCard();
     renderInstallHint();
+}
+
+function renderQrCard() {
+    const host = document.getElementById('qr-card');
+    if (!host) return;
+    host.textContent = '';
+
+    const card = el('section', 'card qr-card');
+    card.appendChild(qrBox('qr-box'));
+
+    const body = el('div', 'qr-body');
+    body.appendChild(el('p', 'qr-title', 'كود التطبيق للفصل'));
+    body.appendChild(el('p', 'qr-text', 'امسحه بالموبايل عشان يفتح التطبيق، أو اطبع الكارت للطلبة.'));
+
+    const actions = el('div', 'link-actions');
+    const print = el('button', 'mini mini-open', 'اطبع كارت الفصل');
+    print.type = 'button';
+    print.addEventListener('click', printQrCard);
+    actions.appendChild(print);
+    body.appendChild(actions);
+
+    card.appendChild(body);
+    host.appendChild(card);
+}
+
+function printQrCard() {
+    const area = document.getElementById('print-area');
+    area.textContent = '';
+    const sheet = el('div', 'qr-sheet');
+    sheet.appendChild(el('p', 'qr-sheet-kicker', 'مستر حامد · برمجة وذكاء اصطناعي'));
+    sheet.appendChild(el('p', 'qr-sheet-title', 'تطبيق مستر حامد'));
+    sheet.appendChild(el('p', 'qr-sheet-sub', 'الدروس · الامتحانات · الفيديوهات · كل اللينكات في مكان واحد'));
+    sheet.appendChild(qrBox('qr-sheet-code'));
+    sheet.appendChild(el('p', 'qr-sheet-url', APP_URL));
+
+    const steps = el('ol', 'qr-sheet-steps');
+    steps.appendChild(el('li', '', 'أندرويد: افتح اللينك في كروم ← قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'));
+    steps.appendChild(el('li', '', 'آيفون: افتح اللينك في سفاري ← زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».'));
+    sheet.appendChild(steps);
+    sheet.appendChild(el('p', 'qr-sheet-foot', 'لو فتحت اللينك من واتساب أو فيسبوك، افتحه في المتصفح نفسه عشان زرار التثبيت يظهر.'));
+
+    area.appendChild(sheet);
+    document.body.classList.add('printing');
+    window.print();
+    window.setTimeout(() => document.body.classList.remove('printing'), 800);
 }
 
 function renderInstallHint() {
@@ -229,12 +316,19 @@ function renderInstallHint() {
     const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (standalone || store('install-hint.v1') === 'off') return;
 
-    const card = el('section', 'install');
-    card.appendChild(el('p', 'install-title', 'ثبّت التطبيق على شاشة موبايلك'));
     const ios = /iPad|iPhone|iPod/.test(window.navigator.userAgent);
-    card.appendChild(el('p', 'install-text', ios
-        ? 'من سفاري: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية». بعدها بيفتح زي أي تطبيق على جهازك.'
-        : 'من كروم: قائمة ⋮ ← «إضافة إلى الشاشة الرئيسية». بعدها بيفتح زي أي تطبيق على جهازك.'));
+    const banner = el('section', 'install install-banner');
+
+    const icon = el('span', 'install-icon');
+    icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M5 16.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2.5"/></svg>';
+    banner.appendChild(icon);
+
+    const body = el('div', 'install-body');
+    body.appendChild(el('p', 'install-title', 'ثبّت التطبيق على موبايلك'));
+    body.appendChild(el('p', 'install-text', ios
+        ? 'من سفاري: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».'
+        : 'من كروم: قائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».'));
+    banner.appendChild(body);
 
     const actions = el('div', 'install-actions');
     if (window.__installPrompt) {
@@ -250,15 +344,16 @@ function renderInstallHint() {
         });
         actions.appendChild(install);
     }
-    const later = el('button', 'mini mini-copy', 'مش دلوقتي');
+    const later = el('button', 'install-dismiss', '✕');
     later.type = 'button';
+    later.setAttribute('aria-label', 'إخفاء التنبيه');
     later.addEventListener('click', () => {
         store('install-hint.v1', 'off');
         renderInstallHint();
     });
     actions.appendChild(later);
-    card.appendChild(actions);
-    host.appendChild(card);
+    banner.appendChild(actions);
+    host.appendChild(banner);
 }
 
 function groupLabel(track) {
@@ -313,7 +408,35 @@ function renderExams() {
     }
 }
 
+function recordedCount() {
+    return EPISODES.filter((episode) => episode.recorded).length;
+}
+
+function recordedLabel() {
+    return `${arNum(recordedCount())} من ${arNum(EPISODES.length)} متسجلين`;
+}
+
 function renderVideos() {
+    const recorded = recordedCount();
+    const total = EPISODES.length;
+
+    const status = document.getElementById('videos-status');
+    if (status) {
+        status.textContent = '';
+        const card = el('section', 'card videos-status');
+        const head = el('div', 'progress-head');
+        head.appendChild(el('p', 'progress-title', 'حالة الحلقات'));
+        head.appendChild(el('span', 'unit-count', recordedLabel()));
+        card.appendChild(head);
+        card.appendChild(progressBar(recorded, total));
+        card.appendChild(el('p', 'progress-hint', recorded === 0
+            ? 'الخطة خمس حلقات، ولسه مفيش حلقة مرفوعة على يوتيوب.'
+            : recorded >= total
+                ? 'كل الحلقات مرفوعة — دوس على لينك الحلقة عشان تفتحها.'
+                : `فاضل ${arNum(total - recorded)} حلقات، وأول ما تنزل هتلاقي لينكها هنا.`));
+        status.appendChild(card);
+    }
+
     const host = document.getElementById('videos-list');
     host.textContent = '';
     EPISODES.forEach((episode) => {
@@ -321,12 +444,38 @@ function renderVideos() {
         card.appendChild(el('span', 'ep-num', String(episode.n)));
         const body = el('div');
         const title = el('p', 'ep-title', episode.title);
-        title.appendChild(el('span', 'chip', 'قريب'));
+        title.appendChild(el('span', episode.recorded ? 'chip' : 'chip chip-soon', episode.recorded ? 'متسجل' : 'لسه بيتسجل'));
         body.appendChild(title);
         body.appendChild(el('p', 'ep-meta', `الحلقة ${episode.n} · ${episode.meta}`));
+        if (episode.url) {
+            const actions = el('div', 'link-actions');
+            const open = el('a', 'mini mini-open', 'شوف الحلقة');
+            open.href = episode.url;
+            open.target = '_blank';
+            open.rel = 'noopener noreferrer';
+            open.appendChild(onlineMark());
+            actions.appendChild(open);
+            body.appendChild(actions);
+        }
         card.appendChild(body);
         host.appendChild(card);
     });
+
+    const callout = document.getElementById('videos-callout');
+    if (callout) {
+        callout.textContent = recorded === 0
+            ? 'الحلقات لسه بتتسجل. أول ما تترفع على يوتيوب، لينك كل حلقة يظهر مكان «لسه بيتسجل» هنا.'
+            : recorded >= total
+                ? 'كل الحلقات جاهزة على يوتيوب.'
+                : 'اللي اتسجل لينكه ظاهر، والباقي بيتسجل.';
+    }
+
+    const legend = document.getElementById('videos-legend');
+    if (legend) {
+        legend.textContent = '';
+        legend.appendChild(onlineMark());
+        legend.appendChild(document.createTextNode('الحلقات بتفتح على يوتيوب، يعني محتاجة نت.'));
+    }
 }
 
 function normalize(text) {
@@ -349,6 +498,7 @@ function renderLinks() {
     const chipHost = el('div');
     tools.appendChild(chipHost);
     trackChips(chipHost);
+    tools.appendChild(onlineLegend('الأيقونة دي معناها إن اللينك بيفتح على النت — التطبيق نفسه بيفتح من غير نت.'));
     renderLinksBody();
 }
 
@@ -559,6 +709,7 @@ function unitCard(unit) {
         open.href = link.url;
         open.target = '_blank';
         open.rel = 'noopener noreferrer';
+        open.appendChild(onlineMark());
         actions.appendChild(open);
         card.appendChild(actions);
     }
@@ -665,8 +816,7 @@ function showGate() {
     });
 
     document.getElementById('gate-teacher').addEventListener('click', () => {
-        saveProfile({ name: 'مستر حامد', track: 'all', teacher: true });
-        startApp();
+        openPin(readPinRecord() ? 'enter' : 'setup');
     });
 }
 
@@ -674,6 +824,12 @@ function openSheet() {
     if (!profile) return;
     const sheet = document.getElementById('profile-sheet');
     sheet.hidden = false;
+    const pinBtn = document.getElementById('sheet-pin');
+    const lockBtn = document.getElementById('sheet-lock');
+    const isTeacher = Boolean(profile.teacher);
+    if (pinBtn) pinBtn.hidden = !isTeacher;
+    if (lockBtn) lockBtn.hidden = !isTeacher;
+    setSheetNote('');
     const nameInput = document.getElementById('sheet-name');
     nameInput.value = profile.name;
     let picked = profile.track === 'all' ? null : profile.track;
@@ -698,6 +854,417 @@ function openSheet() {
         } catch (error) { /* ignore */ }
         window.location.reload();
     };
+}
+
+// ===== رمز المستر (PIN) =====
+// الرمز بيتحفظ على الجهاز ده بس، مشفّر (SHA-256 + ملح عشوائي + تكرار)، ومفيش نسخة نصية منه في أي ملف.
+const PIN_KEY = 'teacher-pin.v1';
+const JS_ROUNDS = 4000;
+const PBKDF2_ITER = 150000;
+const PIN_MAX_TRIES = 5;
+const PIN_LOCK_MS = 30000;
+
+const SHA256_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+];
+
+function rotr(value, bits) {
+    return (value >>> bits) | (value << (32 - bits));
+}
+
+function sha256(bytes) {
+    const len = bytes.length;
+    const total = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(total);
+    buf.set(bytes);
+    buf[len] = 0x80;
+    const bitsHi = Math.floor(len / 0x20000000);
+    const bitsLo = (len << 3) >>> 0;
+    buf[total - 8] = (bitsHi >>> 24) & 255;
+    buf[total - 7] = (bitsHi >>> 16) & 255;
+    buf[total - 6] = (bitsHi >>> 8) & 255;
+    buf[total - 5] = bitsHi & 255;
+    buf[total - 4] = (bitsLo >>> 24) & 255;
+    buf[total - 3] = (bitsLo >>> 16) & 255;
+    buf[total - 2] = (bitsLo >>> 8) & 255;
+    buf[total - 1] = bitsLo & 255;
+
+    const w = new Uint32Array(64);
+    let h0 = 0x6a09e667;
+    let h1 = 0xbb67ae85;
+    let h2 = 0x3c6ef372;
+    let h3 = 0xa54ff53a;
+    let h4 = 0x510e527f;
+    let h5 = 0x9b05688c;
+    let h6 = 0x1f83d9ab;
+    let h7 = 0x5be0cd19;
+
+    for (let off = 0; off < total; off += 64) {
+        for (let i = 0; i < 16; i += 1) {
+            const j = off + (i * 4);
+            w[i] = ((buf[j] << 24) | (buf[j + 1] << 16) | (buf[j + 2] << 8) | buf[j + 3]) >>> 0;
+        }
+        for (let i = 16; i < 64; i += 1) {
+            const x = w[i - 15];
+            const y = w[i - 2];
+            const s0 = (rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3)) >>> 0;
+            const s1 = (rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10)) >>> 0;
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let a = h0;
+        let b = h1;
+        let c = h2;
+        let d = h3;
+        let e = h4;
+        let f = h5;
+        let g = h6;
+        let h = h7;
+        for (let i = 0; i < 64; i += 1) {
+            const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+            const ch = ((e & f) ^ (~e & g)) >>> 0;
+            const t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+            const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+            const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+            const t2 = (S0 + maj) >>> 0;
+            h = g;
+            g = f;
+            f = e;
+            e = (d + t1) >>> 0;
+            d = c;
+            c = b;
+            b = a;
+            a = (t1 + t2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0;
+        h1 = (h1 + b) >>> 0;
+        h2 = (h2 + c) >>> 0;
+        h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0;
+        h5 = (h5 + f) >>> 0;
+        h6 = (h6 + g) >>> 0;
+        h7 = (h7 + h) >>> 0;
+    }
+
+    const out = new Uint8Array(32);
+    [h0, h1, h2, h3, h4, h5, h6, h7].forEach((word, index) => {
+        out[index * 4] = (word >>> 24) & 255;
+        out[index * 4 + 1] = (word >>> 16) & 255;
+        out[index * 4 + 2] = (word >>> 8) & 255;
+        out[index * 4 + 3] = word & 255;
+    });
+    return out;
+}
+
+function hexFromBytes(bytes) {
+    let out = '';
+    for (let i = 0; i < bytes.length; i += 1) out += bytes[i].toString(16).padStart(2, '0');
+    return out;
+}
+
+function bytesFromHex(value) {
+    const clean = String(value || '').replace(/[^0-9a-f]/gi, '');
+    const out = new Uint8Array(Math.floor(clean.length / 2));
+    for (let i = 0; i < out.length; i += 1) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    return out;
+}
+
+function utf8Bytes(text) {
+    if (window.TextEncoder) return new TextEncoder().encode(text);
+    const out = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i += 1) out[i] = text.charCodeAt(i) & 255;
+    return out;
+}
+
+function randomSalt() {
+    const salt = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(salt);
+    else for (let i = 0; i < salt.length; i += 1) salt[i] = Math.floor(Math.random() * 256);
+    return salt;
+}
+
+function pinDigestJs(pin, salt, rounds) {
+    const secret = utf8Bytes(pin);
+    const seed = new Uint8Array(salt.length + secret.length);
+    seed.set(salt);
+    seed.set(secret, salt.length);
+    let digest = sha256(seed);
+    const loops = rounds || JS_ROUNDS;
+    for (let round = 1; round < loops; round += 1) {
+        const next = new Uint8Array(digest.length + seed.length);
+        next.set(digest);
+        next.set(seed, digest.length);
+        digest = sha256(next);
+    }
+    return hexFromBytes(digest);
+}
+
+function canUseSubtle() {
+    return Boolean(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey && window.crypto.subtle.deriveBits);
+}
+
+// PBKDF2 من المتصفح لما يكون متاح (أسرع بكتير)، وإلا SHA-256 متكرر بالجافاسكريبت.
+async function makeHash(pin, salt, alg, iter) {
+    if (alg === 'pbkdf2' && canUseSubtle()) {
+        try {
+            const key = await window.crypto.subtle.importKey('raw', utf8Bytes(pin), 'PBKDF2', false, ['deriveBits']);
+            const bits = await window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, key, 256);
+            return { alg: 'pbkdf2', iter, hash: hexFromBytes(new Uint8Array(bits)) };
+        } catch (error) { /* نكمل بالطريقة اليدوية */ }
+    }
+    const rounds = alg === 'js' ? iter : JS_ROUNDS;
+    return { alg: 'js', iter: rounds, hash: pinDigestJs(pin, salt, rounds) };
+}
+
+function readPinRecord() {
+    try {
+        const raw = window.localStorage.getItem(PIN_KEY);
+        if (!raw) return null;
+        const record = JSON.parse(raw);
+        return record && record.hash && record.salt ? record : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+async function savePinRecord(pin) {
+    const salt = randomSalt();
+    const useSubtle = canUseSubtle();
+    const made = await makeHash(pin, salt, useSubtle ? 'pbkdf2' : 'js', useSubtle ? PBKDF2_ITER : JS_ROUNDS);
+    const record = {
+        v: 1,
+        alg: made.alg,
+        iter: made.iter,
+        salt: hexFromBytes(salt),
+        hash: made.hash,
+        set: new Date().toISOString()
+    };
+    try {
+        window.localStorage.setItem(PIN_KEY, JSON.stringify(record));
+    } catch (error) { /* التخزين مقفول */ }
+    return record;
+}
+
+async function verifyPin(pin) {
+    const record = readPinRecord();
+    if (!record) return false;
+    const made = await makeHash(pin, bytesFromHex(record.salt), record.alg, record.iter);
+    const expected = String(record.hash);
+    if (made.alg !== record.alg || made.hash.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < made.hash.length; i += 1) diff |= made.hash.charCodeAt(i) ^ expected.charCodeAt(i);
+    return diff === 0;
+}
+
+let pinMode = 'enter';
+let pinFails = 0;
+let pinLockedUntil = 0;
+let pinTimer = null;
+let pinAfter = null;
+
+function pinField(id, label) {
+    const wrap = el('label', 'field');
+    wrap.appendChild(el('span', 'field-label', label));
+    const input = el('input', 'pin-field');
+    input.id = id;
+    input.type = 'password';
+    input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    input.maxLength = 4;
+    input.placeholder = '••••';
+    input.setAttribute('pattern', '[0-9]*');
+    input.setAttribute('aria-label', label);
+    input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9]/g, '').slice(0, 4);
+    });
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            submitPin();
+        }
+    });
+    wrap.appendChild(input);
+    return wrap;
+}
+
+function buildPinFields() {
+    const fields = document.getElementById('pin-fields');
+    fields.textContent = '';
+    const title = document.getElementById('pin-title');
+    const text = document.getElementById('pin-text');
+    const submit = document.getElementById('pin-submit');
+    const cancel = document.getElementById('pin-cancel');
+
+    if (pinMode === 'setup') {
+        title.textContent = 'رمز المستر';
+        text.textContent = 'اختار رمز من ٤ أرقام يحمي وضع المستر. الرمز بيتحفظ على الجهاز ده بس.';
+        fields.appendChild(pinField('pin-new', 'الرمز الجديد (٤ أرقام)'));
+        fields.appendChild(pinField('pin-confirm', 'أكّد الرمز'));
+        submit.textContent = 'احفظ الرمز وافتح وضع المستر';
+        cancel.textContent = 'رجوع';
+    } else if (pinMode === 'change') {
+        title.textContent = 'تغيير رمز المستر';
+        text.textContent = 'اكتب الرمز الحالي، وبعده الرمز الجديد.';
+        fields.appendChild(pinField('pin-current', 'الرمز الحالي'));
+        fields.appendChild(pinField('pin-new', 'الرمز الجديد (٤ أرقام)'));
+        fields.appendChild(pinField('pin-confirm', 'أكّد الرمز الجديد'));
+        submit.textContent = 'غيّر الرمز';
+        cancel.textContent = 'إلغاء';
+    } else {
+        title.textContent = 'رمز المستر';
+        text.textContent = 'اكتب الرمز اللي ظبطته عشان تفتح وضع المستر.';
+        fields.appendChild(pinField('pin-current', 'الرمز (٤ أرقام)'));
+        submit.textContent = 'افتح وضع المستر';
+        cancel.textContent = 'رجوع';
+    }
+}
+
+function openPin(mode, after) {
+    pinMode = mode;
+    pinAfter = after || null;
+    pinFails = 0;
+    pinLockedUntil = 0;
+    document.getElementById('pin-error').textContent = '';
+    document.getElementById('pin-submit').disabled = false;
+    document.getElementById('pin').hidden = false;
+    buildPinFields();
+    const first = document.querySelector('#pin-fields .pin-field');
+    if (first) window.setTimeout(() => first.focus(), 80);
+}
+
+function closePin() {
+    document.getElementById('pin').hidden = true;
+    document.getElementById('pin-fields').textContent = '';
+    document.getElementById('pin-error').textContent = '';
+    if (pinTimer) {
+        window.clearInterval(pinTimer);
+        pinTimer = null;
+    }
+}
+
+function failPin(error) {
+    pinFails += 1;
+    document.querySelectorAll('#pin-fields .pin-field').forEach((input) => { input.value = ''; });
+    const first = document.querySelector('#pin-fields .pin-field');
+    if (first) first.focus();
+    if (pinFails >= PIN_MAX_TRIES) {
+        pinLockedUntil = Date.now() + PIN_LOCK_MS;
+        startPinLock(error);
+        return;
+    }
+    error.textContent = `الرمز غلط. جرّب تاني — فاضل ${arNum(PIN_MAX_TRIES - pinFails)} محاولات.`;
+}
+
+function startPinLock(error) {
+    const submit = document.getElementById('pin-submit');
+    submit.disabled = true;
+    const tick = () => {
+        const left = Math.ceil((pinLockedUntil - Date.now()) / 1000);
+        if (left <= 0) {
+            window.clearInterval(pinTimer);
+            pinTimer = null;
+            submit.disabled = false;
+            pinFails = 0;
+            error.textContent = 'جرّب تاني دلوقتي.';
+            return;
+        }
+        error.textContent = `محاولات كتير. استنى ${arNum(left)} ثانية وجرّب تاني.`;
+    };
+    if (pinTimer) window.clearInterval(pinTimer);
+    tick();
+    pinTimer = window.setInterval(tick, 1000);
+}
+
+async function submitPin() {
+    const error = document.getElementById('pin-error');
+    const submit = document.getElementById('pin-submit');
+    if (pinLockedUntil > Date.now() || submit.dataset.busy === '1') return;
+    const value = (id) => {
+        const node = document.getElementById(id);
+        return node ? node.value.trim() : '';
+    };
+    const isPin = (candidate) => /^[0-9]{4}$/.test(candidate);
+
+    submit.dataset.busy = '1';
+    submit.disabled = true;
+    try {
+        if (pinMode === 'enter') {
+            const pin = value('pin-current');
+            if (!isPin(pin)) {
+                error.textContent = 'الرمز ٤ أرقام.';
+                return;
+            }
+            if (await verifyPin(pin)) {
+                closePin();
+                enterTeacher();
+            } else {
+                failPin(error);
+            }
+            return;
+        }
+
+        if (pinMode === 'setup') {
+            const pin = value('pin-new');
+            const confirm = value('pin-confirm');
+            if (!isPin(pin)) {
+                error.textContent = 'الرمز لازم ٤ أرقام.';
+                return;
+            }
+            if (pin !== confirm) {
+                error.textContent = 'الرقمين مش زي بعض. اكتبه تاني.';
+                return;
+            }
+            await savePinRecord(pin);
+            closePin();
+            if (pinAfter) pinAfter();
+            else enterTeacher();
+            return;
+        }
+
+        const current = value('pin-current');
+        const pin = value('pin-new');
+        const confirm = value('pin-confirm');
+        if (!isPin(current)) {
+            error.textContent = 'اكتب الرمز الحالي (٤ أرقام).';
+            return;
+        }
+        if (!isPin(pin)) {
+            error.textContent = 'الرمز الجديد لازم ٤ أرقام.';
+            return;
+        }
+        if (pin !== confirm) {
+            error.textContent = 'الرقمين الجداد مش زي بعض.';
+            return;
+        }
+        if (!(await verifyPin(current))) {
+            failPin(error);
+            return;
+        }
+        await savePinRecord(pin);
+        closePin();
+        if (pinAfter) pinAfter();
+    } finally {
+        submit.dataset.busy = '';
+        if (pinLockedUntil <= Date.now()) submit.disabled = false;
+    }
+}
+
+function enterTeacher() {
+    saveProfile({ name: 'مستر حامد', track: 'all', teacher: true });
+    startApp();
+}
+
+function setSheetNote(text) {
+    const note = document.getElementById('sheet-note');
+    if (!note) return;
+    note.textContent = text;
+    if (text) window.setTimeout(() => { if (note.textContent === text) note.textContent = ''; }, 5000);
 }
 
 function startApp() {
@@ -751,6 +1318,22 @@ function start() {
     renderVideos();
 
     document.getElementById('profile-chip').addEventListener('click', openSheet);
+
+    document.getElementById('pin-submit').addEventListener('click', submitPin);
+    document.getElementById('pin-cancel').addEventListener('click', closePin);
+
+    document.getElementById('sheet-pin').addEventListener('click', () => {
+        if (!profile || !profile.teacher) return;
+        const hasPin = Boolean(readPinRecord());
+        openPin(hasPin ? 'change' : 'setup', () => setSheetNote(hasPin ? 'تم تغيير رمز المستر.' : 'تم حفظ رمز المستر.'));
+    });
+
+    document.getElementById('sheet-lock').addEventListener('click', () => {
+        try {
+            window.localStorage.removeItem(PROFILE_KEY);
+        } catch (error) { /* ignore */ }
+        window.location.reload();
+    });
 
     window.addEventListener('hashchange', () => showRoute(true));
     window.addEventListener('beforeinstallprompt', (event) => {

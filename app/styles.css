@@ -566,3 +566,257 @@ main {
     #print-area { padding: 24px; }
     .badge-sheet { break-inside: avoid; }
 }
+
+/* ===== أيقونة «بيفتح على النت» ===== */
+.online-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    color: inherit;
+    opacity: 0.85;
+}
+.online-mark svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.mini .online-mark { margin-inline-start: 6px; }
+.feature .btn .online-mark { width: 17px; height: 17px; margin-inline-start: 8px; }
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+.legend .online-mark { color: var(--gold-soft); opacity: 1; }
+
+.wa-btn { position: relative; }
+
+/* ===== حالة الحلقات ===== */
+.videos-status { display: grid; gap: 10px; margin-bottom: 14px; }
+.chip-soon {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+}
+.ep .link-actions { margin-top: 8px; }
+
+/* ===== رمز المستر ===== */
+.pin {
+    z-index: 60;
+    background: var(--navy-deep);
+    align-content: safe center;
+}
+#pin-fields { display: grid; gap: 18px; }
+.pin-field::placeholder {
+    color: rgba(169, 186, 204, 0.45);
+    font-size: 20px;
+    letter-spacing: 0.4em;
+}
+.pin-field {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.45em;
+    text-indent: 0.45em;
+    text-align: center;
+}
+.pin-field:focus {
+    border-color: rgba(212, 175, 55, 0.6);
+    outline: none;
+}
+.btn:disabled { opacity: 0.55; }
+.sheet-note {
+    margin: 0;
+    min-height: 18px;
+    color: var(--gold-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ===== تنبيه التثبيت (مضغوط، أول الرئيسية) ===== */
+.install-banner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-style: solid;
+    background: linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(18, 38, 60, 0.92));
+}
+.install-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.18);
+    color: var(--gold-soft);
+}
+.install-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.install-body { display: grid; gap: 2px; min-width: 0; }
+.install-banner .install-title { font-size: 14.5px; font-weight: 900; }
+.install-banner .install-text { font-size: 12.5px; line-height: 1.55; }
+.install-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.install-dismiss {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ===== كارت المنهج الكامل: مدخل عام مش وحدة ===== */
+.link-overview {
+    border-color: rgba(120, 180, 220, 0.42);
+    background: linear-gradient(165deg, rgba(96, 160, 205, 0.12), rgba(18, 38, 60, 0.92));
+}
+.chip-overview {
+    background: rgba(120, 180, 220, 0.18);
+    color: #B7DCF3;
+}
+
+/* ===== كود QR ===== */
+.qr-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 12px;
+}
+.qr-box {
+    width: 96px;
+    height: 96px;
+    padding: 6px;
+    border-radius: 12px;
+    background: #fff;
+    color: #0B1A2B;
+}
+.qr-box svg,
+.qr-sheet-code svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.qr-body { display: grid; gap: 6px; min-width: 0; }
+.qr-title { margin: 0; font-size: 15.5px; font-weight: 900; }
+.qr-text { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.qr-sheet {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 30px 24px;
+    border: 2px solid #C9A227;
+    border-radius: 18px;
+    text-align: center;
+    color: #0B1A2B;
+    background: #fff;
+}
+.qr-sheet-kicker { margin: 0; font-size: 12px; letter-spacing: 0.04em; color: #8A6A12; font-weight: 700; }
+.qr-sheet-title { margin: 0; font-size: 28px; font-weight: 900; }
+.qr-sheet-sub { margin: 0; font-size: 12.5px; color: #3C4652; }
+.qr-sheet-code {
+    width: 260px;
+    height: 260px;
+    margin: 6px 0;
+    padding: 8px;
+    background: #fff;
+    color: #0B1A2B;
+}
+.qr-sheet-url {
+    margin: 0;
+    font-size: 11px;
+    direction: ltr;
+    word-break: break-all;
+    color: #3C4652;
+}
+.qr-sheet-steps {
+    display: grid;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding-inline-start: 18px;
+    text-align: start;
+    font-size: 13px;
+    list-style-type: arabic-indic;
+}
+.qr-sheet-foot { margin: 8px 0 0; font-size: 11px; color: #585254; }
+
+/* مساحة زيادة تحت آخر كارت عشان الشريط الثابت */
+body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+
+/* ===== شاشات كبيرة: الشريط يطلع فوق والمحتوى في نص الشاشة ===== */
+@media (min-width: 900px) {
+    body {
+        padding-top: calc(72px + env(safe-area-inset-top));
+        padding-bottom: 40px;
+    }
+
+    .bottom-nav {
+        top: 0;
+        bottom: auto;
+        grid-template-columns: repeat(5, auto);
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 16px;
+        border-top: 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(7, 19, 32, 0.95);
+    }
+    .bnav {
+        flex-direction: row;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+    .bnav svg { width: 19px; height: 19px; }
+
+    .app-header,
+    main,
+    .app-footer {
+        max-width: 1000px;
+        margin-inline: auto;
+    }
+    main { padding-top: 26px; }
+
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+    .hero-actions { max-width: 560px; }
+    .install-banner { max-width: 720px; }
+}
