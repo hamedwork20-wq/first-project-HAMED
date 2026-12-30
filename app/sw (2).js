@@ -1,0 +1,64 @@
+const CACHE = 'hamed-app-v5';
+
+const ASSETS = [
+    './',
+    './index.html',
+    './styles.css',
+    './app.js',
+    './exam-1-1.js',
+    './manifest.json',
+    './icons/icon-192.png',
+    './icons/icon-512.png',
+    './icons/icon-maskable-512.png',
+    './icons/apple-touch-icon.png',
+    './fonts/tajawal-arabic-400.woff2',
+    './fonts/tajawal-arabic-700.woff2',
+    './fonts/tajawal-arabic-900.woff2',
+    './fonts/tajawal-latin-400.woff2',
+    './fonts/tajawal-latin-700.woff2'
+];
+
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE)
+            .then((cache) => cache.addAll(ASSETS))
+            .then(() => self.skipWaiting())
+    );
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys()
+            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+            .then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener('fetch', (event) => {
+    const request = event.request;
+    if (request.method !== 'GET') return;
+
+    const url = new URL(request.url);
+    if (url.origin !== self.location.origin) return;
+
+    if (request.mode === 'navigate') {
+        event.respondWith(
+            caches.match('./index.html')
+                .then((cached) => cached || fetch(request).catch(() => caches.match('./')))
+        );
+        return;
+    }
+
+    event.respondWith(
+        caches.match(request).then((cached) => {
+            if (cached) return cached;
+            return fetch(request).then((response) => {
+                if (response && response.ok && response.type === 'basic') {
+                    const copy = response.clone();
+                    caches.open(CACHE).then((cache) => cache.put(request, copy));
+                }
+                return response;
+            });
+        })
+    );
+});
