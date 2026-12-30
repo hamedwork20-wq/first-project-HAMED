@@ -51,8 +51,8 @@ const TRACKS = [
 ];
 
 const LESSON_IDS = {
-    all: ['ar-full', 'ar-u1', 'ar-u2', 'ar-u3', 'ar-u4', 'ar-guide', 'langs-full', 'prep3-ict', 'g6-d4', 'g6-d5', 'g6-d6'],
-    ar: ['ar-full', 'ar-u1', 'ar-u2', 'ar-u3', 'ar-u4', 'ar-guide'],
+    all: ['ar-u1', 'ar-u2', 'ar-u3', 'ar-u4', 'ar-full', 'ar-guide', 'langs-full', 'prep3-ict', 'g6-d4', 'g6-d5', 'g6-d6'],
+    ar: ['ar-u1', 'ar-u2', 'ar-u3', 'ar-u4', 'ar-full', 'ar-guide'],
     langs: ['langs-full'],
     prep3: ['prep3-ict'],
     g6: ['g6-d4', 'g6-d5', 'g6-d6']
@@ -163,9 +163,16 @@ function copyUrl(url, button) {
 // لينكات المنهج الكامل: بتتعرض كمدخل عام للوحدات، مش وحدة خامسة.
 const OVERVIEW_IDS = ['ar-full'];
 
-function linkCard(link) {
+// في تبويب الدروس بس: صفحة المنهج الكامل رابط ثانوي تحت الوحدات، بكلام يوضّح إنها مش وحدة خامسة.
+const LESSON_OVERVIEW_COPY = {
+    title: 'المنهج كله في صفحة واحدة',
+    detail: 'نفس الوحدات الأربعة، بس كلها في صفحة واحدة. مناسب لو بتفضل تذاكر من صفحة واحدة بدل صفحة لكل وحدة.'
+};
+
+function linkCard(link, options) {
+    const copy = options || {};
     const card = el('article', OVERVIEW_IDS.includes(link.id) ? 'card link-row link-overview' : 'card link-row');
-    const head = el('p', 'link-head', link.name);
+    const head = el('p', 'link-head', copy.title || link.name);
     if (OVERVIEW_IDS.includes(link.id)) head.appendChild(el('span', 'chip chip-overview', 'تصفح شامل'));
     if (link.past) head.appendChild(el('span', 'chip chip-past', 'الميعاد عدّى'));
     if (link.inApp) {
@@ -174,7 +181,7 @@ function linkCard(link) {
         if (badge) head.appendChild(el('span', 'chip', badge));
     }
     card.appendChild(head);
-    card.appendChild(el('p', 'link-detail', link.detail));
+    card.appendChild(el('p', 'link-detail', copy.detail || link.detail));
 
     const actions = el('div', 'link-actions');
     const open = el('a', 'mini mini-open', link.inApp ? 'افتح الامتحان' : 'افتح');
@@ -387,11 +394,35 @@ function renderLessons() {
     trackChips(document.getElementById('lessons-tracks'));
     const host = document.getElementById('lessons-list');
     host.textContent = '';
-    renderGrouped(host, LESSON_IDS[state.track] || []);
+    renderLessonList(host, lessonIdsFor(state.track));
     const note = TRACK_NOTES.lessons[state.track];
     if (note) host.appendChild(el('p', 'callout', note));
+    else if (!host.querySelector('.card') && !host.querySelector('.feature')) {
+        host.appendChild(el('p', 'callout', 'الوحدات فوق في «تقدمك» — دوس على الوحدة تفتح صفحتها.'));
+    }
     const generic = document.getElementById('lessons-callout');
     if (generic) generic.hidden = state.track === 'g6';
+}
+
+// الوحدات اللي ظاهرة فوق في «تقدمك» مش بنعرض لها كارت تاني تحت، عشان ميبقاش في تكرار.
+function lessonIdsFor(track) {
+    const ids = LESSON_IDS[track] || [];
+    if (track === 'all') return ids;
+    const shown = new Set(unitsFor(track).map((unit) => unit.link));
+    return ids.filter((id) => !shown.has(id));
+}
+
+function renderLessonList(host, ids) {
+    let lastTrack = null;
+    ids.forEach((id) => {
+        const link = byId.get(id);
+        if (!link) return;
+        if (state.track === 'all' && link.track !== lastTrack) {
+            host.appendChild(el('p', 'group-label', groupLabel(link.track)));
+            lastTrack = link.track;
+        }
+        host.appendChild(OVERVIEW_IDS.includes(link.id) ? linkCard(link, LESSON_OVERVIEW_COPY) : linkCard(link));
+    });
 }
 
 function renderExams() {
