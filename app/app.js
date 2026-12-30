@@ -6,7 +6,8 @@ const LINKS = [
     { id: 'ar-u3', group: 'ar', track: 'ar', name: 'الوحدة ٣ — تطبيقات الويب', detail: '٣ دروس بنفس الشكل: شرح، مثال محلول، وتدريبات بعد كل جزء.', url: 'https://files.instinct.com/cji63iopve4e' },
     { id: 'ar-u4', group: 'ar', track: 'ar', name: 'الوحدة ٤ — تصميم الويب والوسائط', detail: '٤ دروس بنفس الشكل: شرح، مثال محلول، وتدريبات بعد كل جزء.', url: 'https://files.instinct.com/97crcl0hzi9o' },
     { id: 'ar-guide', group: 'ar', track: 'ar', name: 'دليل استخدام المنهج', detail: 'إزاي تستخدم الموقع صح: منين تبدأ، وإزاي تذاكر كل درس.', url: 'https://files.instinct.com/jiit9jyvy3za' },
-    { id: 'ar-exam-1-1', group: 'ar', track: 'ar', name: 'صفحة امتحان درس ١-١', detail: 'أربع خطوات مقفولة: تمهيدي، بكالوريا، مقالي، وامتحان نهائي بكود الصف UNIT1LESSON1.', url: 'https://files.instinct.com/layd5dmtimla' },
+    { id: 'ar-exam-1-1-app', group: 'ar', track: 'ar', name: 'امتحان درس ١-١ — جوه التطبيق', detail: 'أربع خطوات: تمهيدي، بكالوريا، مقالي، ونهائي بكود الصف. التصحيح وصفحات الكتاب على طول، وشغال من غير نت.', url: '#/exam/1-1', inApp: true },
+    { id: 'ar-exam-1-1', group: 'ar', track: 'ar', name: 'نسخة الويب من امتحان درس ١-١', detail: 'نفس الامتحان على النت، للطالب اللي مش لاقي التطبيق أو بيفتحه من جهاز تاني.', url: 'https://files.instinct.com/layd5dmtimla' },
     { id: 'ar-qbank', group: 'ar', track: 'ar', name: 'امتحن نفسك — الدرس الأول: تطور تكنولوجيا المعلومات', detail: '٦٨ سؤال بنماذج الإجابة وتحليل مستوى بعد الامتحان', url: 'https://files.instinct.com/jo4hq4q70ibj' },
     { id: 'langs-full', group: 'langs', track: 'langs', name: 'المنهج كامل بالإنجليزي', detail: 'كل دروس كتاب الوزارة، كل درس في صفحة كاملة: شرح، أسئلة بعد كل جزء، ومقالي بروبرك.', url: 'https://files.instinct.com/slmm9xgciwrd-programming-ai-all-lessons' },
     { id: 'langs-u1', group: 'langs', track: 'langs', name: 'امتحان الوحدة ١', detail: '٢٤ اختيار و٤ مقالي، ٤٨ درجة. التصحيح فوري، وكل سؤال معاه سطر الكتاب ورقم الصفحة.', url: 'https://files.instinct.com/2adg9pp9avba-unit-1-exam-information-technology-and' },
@@ -58,8 +59,8 @@ const LESSON_IDS = {
 };
 
 const EXAM_IDS = {
-    all: ['ar-exam-1-1', 'langs-u1', 'langs-u2', 'langs-u3', 'langs-u4', 'langs-l33'],
-    ar: ['ar-exam-1-1'],
+    all: ['ar-exam-1-1-app', 'ar-exam-1-1', 'langs-u1', 'langs-u2', 'langs-u3', 'langs-u4', 'langs-l33'],
+    ar: ['ar-exam-1-1-app', 'ar-exam-1-1'],
     langs: ['langs-u1', 'langs-u2', 'langs-u3', 'langs-u4', 'langs-l33'],
     prep3: [],
     g6: []
@@ -167,15 +168,22 @@ function linkCard(link) {
     const head = el('p', 'link-head', link.name);
     if (OVERVIEW_IDS.includes(link.id)) head.appendChild(el('span', 'chip chip-overview', 'تصفح شامل'));
     if (link.past) head.appendChild(el('span', 'chip chip-past', 'الميعاد عدّى'));
+    if (link.inApp) {
+        head.appendChild(el('span', 'chip', 'جوه التطبيق'));
+        const badge = window.HAMED_EXAM_11 && window.HAMED_EXAM_11.summary();
+        if (badge) head.appendChild(el('span', 'chip', badge));
+    }
     card.appendChild(head);
     card.appendChild(el('p', 'link-detail', link.detail));
 
     const actions = el('div', 'link-actions');
-    const open = el('a', 'mini mini-open', 'افتح');
+    const open = el('a', 'mini mini-open', link.inApp ? 'افتح الامتحان' : 'افتح');
     open.href = link.url;
-    open.target = '_blank';
-    open.rel = 'noopener noreferrer';
-    open.appendChild(onlineMark());
+    if (!link.inApp) {
+        open.target = '_blank';
+        open.rel = 'noopener noreferrer';
+        open.appendChild(onlineMark());
+    }
     actions.appendChild(open);
 
     if (profile && profile.teacher) {
@@ -243,6 +251,7 @@ function renderHome() {
 
     const bank = byId.get('ar-qbank');
     if (state.track === 'all' || state.track === 'ar') {
+        featured.appendChild(featureCard('امتحان درس ١-١ جوه التطبيق', 'أربع خطوات: تمهيدي، بكالوريا، مقالي، ونهائي. تصحيح فوري مع سطر الكتاب ورقم الصفحة، وشغال من غير نت.', 'ابدأ من هنا', '#/exam/1-1'));
         featured.appendChild(featureCard('امتحن نفسك في الدرس الأول', '٦٨ سؤال بنماذج الإجابة، وتحليل لمستواك بعد الامتحان.', 'ابدأ الامتحان', bank.url, { external: true }));
     }
 
@@ -1277,17 +1286,19 @@ function startApp() {
     showRoute(false);
 }
 
-const ROUTES = ['home', 'lessons', 'exams', 'videos', 'links'];
+const ROUTES = ['home', 'lessons', 'exams', 'exam', 'videos', 'links'];
 const TITLES = {
     home: 'مستر حامد — برمجة وذكاء اصطناعي',
     lessons: 'الدروس · مستر حامد',
     exams: 'الامتحانات · مستر حامد',
+    exam: 'امتحان الدرس ١-١ · مستر حامد',
     videos: 'الفيديوهات · مستر حامد',
     links: 'كل اللينكات · مستر حامد'
 };
 
 function currentRoute() {
     const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
+    if (raw === 'exam' || raw.indexOf('exam/') === 0) return 'exam';
     return ROUTES.includes(raw) ? raw : 'home';
 }
 
@@ -1297,11 +1308,24 @@ function showRoute(scroll) {
         const panel = document.getElementById(`panel-${name}`);
         if (panel) panel.hidden = name !== route;
     });
+    const navRoute = route === 'exam' ? 'exams' : route;
     document.querySelectorAll('.bnav').forEach((tab) => {
-        if (tab.dataset.tab === route) tab.setAttribute('aria-current', 'page');
+        if (tab.dataset.tab === navRoute) tab.setAttribute('aria-current', 'page');
         else tab.removeAttribute('aria-current');
     });
     document.title = TITLES[route];
+    if (route === 'exam') {
+        const body = document.getElementById('exam-body');
+        if (window.HAMED_EXAM_11) {
+            window.HAMED_EXAM_11.mount(body);
+        } else if (body && !body.dataset.fallback) {
+            body.dataset.fallback = '1';
+            body.textContent = '';
+            body.appendChild(el('p', 'callout', 'الامتحان مش محمّل على الجهاز ده. اتأكد إن ملف exam-1-1.js مرفوع في نفس فولدر app، أو افتح نسخة الويب من تبويب الامتحانات.'));
+        }
+    } else if (window.HAMED_EXAM_11) {
+        window.HAMED_EXAM_11.stop();
+    }
     if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
 }
 

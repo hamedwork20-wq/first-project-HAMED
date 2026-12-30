@@ -1,10 +1,11 @@
-const CACHE = 'hamed-app-v4';
+const CACHE = 'hamed-app-v5';
 
 const ASSETS = [
     './',
     './index.html',
     './styles.css',
     './app.js',
+    './exam-1-1.js',
     './manifest.json',
     './icons/icon-192.png',
     './icons/icon-512.png',
