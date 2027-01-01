@@ -1,4 +1,4 @@
-const CACHE = 'hamed-app-v6';
+const CACHE = 'hamed-app-v7';
 
 const ASSETS = [
     './',

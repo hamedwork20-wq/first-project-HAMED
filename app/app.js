@@ -32,15 +32,39 @@ const GROUPS = [
     { id: 'other', label: 'صفحات تانية', title: 'موقعك وخطة الشغل' }
 ];
 
-// حالة الحلقات: أول ما تخلص تسجيل حلقة، خلّي recorded: true وحط لينك اليوتيوب في url.
-// العدد اللي بيظهر في التطبيق (زي «٠ من ٥ متسجلين») بيتحسب من هنا لوحده.
-const EPISODES = [
-    { n: 1, title: 'تطور تكنولوجيا المعلومات والتحول الاجتماعى', meta: '٣٥ دقيقة تقريبًا', recorded: false, url: '' },
-    { n: 2, title: 'إزاي الذكاء الاصطناعي بيفكر', meta: '٢٥ دقيقة تقريبًا', recorded: false, url: '' },
-    { n: 3, title: 'الذكاء الاصطناعي في الحياة اليومية والصناعة', meta: '٢٠ دقيقة تقريبًا', recorded: false, url: '' },
-    { n: 4, title: 'القضايا الأخلاقية', meta: '٣٠ دقيقة تقريبًا', recorded: false, url: '' },
-    { n: 5, title: 'مراجعة ليلة الامتحان', meta: '٢٢–٢٥ دقيقة', recorded: false, url: '' }
+// فيديوهات يوتيوب: كل فيديو سطر واحد. عشان تضيف فيديو جديد، انسخ سطر وحط الـ id من لينك اليوتيوب،
+// والعنوان الحقيقي زي ما هو مكتوب على القناة، والوحدة والدرس اللي بيخصه.
+const VIDEOS = [
+    {
+        id: 'M3gRHef916I',
+        unit: 'الوحدة الأولى',
+        lesson: 'الدرس ١-١',
+        title: 'الدرس ١-١: تطور تكنولوجيا المعلومات والتحول الاجتماعي | برمجة وذكاء اصطناعي تانية بكالوريا',
+        length: '٥:٤٣',
+        date: '٣١ ديسمبر ٢٠٢٦'
+    },
+    {
+        id: 'QMvPcxgtMkg',
+        unit: 'الوحدة الأولى',
+        lesson: 'الدرس ١-١',
+        title: 'حل سؤال مقالي — قانون مور | الدرس ١-١ | البرمجة والذكاء الاصطناعي — تانية ثانوي',
+        length: '٥:٠٠',
+        date: '١ يناير ٢٠٢٧'
+    }
 ];
+
+// قوائم التشغيل: بتتعرض فوق فيديوهات الوحدة عشان الطالب يشغّل الوحدة كاملة ورا بعضها.
+const PLAYLISTS = [
+    {
+        id: 'PLdHR10jqi-Lw',
+        unit: 'الوحدة الأولى',
+        title: 'الوحدة الأولى: تطور تكنولوجيا المعلومات والتحول الاجتماعي',
+        count: 2,
+        thumb: 'M3gRHef916I'
+    }
+];
+
+const CHANNEL_URL = 'https://www.youtube.com/@MrHamed_AI';
 
 const TRACKS = [
     { id: 'all', label: 'الكل' },
@@ -262,7 +286,7 @@ function renderHome() {
         featured.appendChild(featureCard('امتحن نفسك في الدرس الأول', '٦٨ سؤال بنماذج الإجابة، وتحليل لمستواك بعد الامتحان.', 'ابدأ الامتحان', bank.url, { external: true }));
     }
 
-    featured.appendChild(featureCard('خطة إنقاذ الوحدة الأولى', `خمس حلقات مراجعة للوحدة الأولى — ${recordedLabel()} لحد دلوقتي، وأول ما تترفع هتلاقي لينكاتها هنا.`, 'شوف الحلقات', '#/videos'));
+    featured.appendChild(featureCard('فيديوهات الوحدة الأولى', `${arNum(VIDEOS.length)} فيديو على القناة لحد دلوقتي — الشرح وحل الأسئلة، وبتشتغل جوه التطبيق.`, 'شوف الفيديوهات', '#/videos'));
 
     const wa = el('article', 'card link-row');
     wa.appendChild(el('p', 'link-head', 'محتاج حاجة؟ كلمني على واتساب'));
@@ -448,73 +472,122 @@ function renderExams() {
     }
 }
 
-function recordedCount() {
-    return EPISODES.filter((episode) => episode.recorded).length;
+const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.4 18 12l-9 5.6Z"/></svg>';
+
+function playFrame(container, src, title) {
+    const iframe = document.createElement('iframe');
+    iframe.className = 'vid-iframe';
+    iframe.src = src;
+    iframe.title = title;
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    container.textContent = '';
+    container.appendChild(iframe);
 }
 
-function recordedLabel() {
-    return `${arNum(recordedCount())} من ${arNum(EPISODES.length)} متسجلين`;
+function thumbButton(videoId, title, length) {
+    const button = el('button', 'vid-thumb');
+    button.type = 'button';
+    button.setAttribute('aria-label', `شغّل: ${title}`);
+    const img = el('img', 'vid-img');
+    img.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    button.appendChild(img);
+    const play = el('span', 'vid-play');
+    play.innerHTML = PLAY_ICON;
+    button.appendChild(play);
+    if (length) button.appendChild(el('span', 'vid-dur', length));
+    return button;
+}
+
+function videoCard(video) {
+    const card = el('article', 'card vid');
+    const frame = el('div', 'vid-frame');
+    const button = thumbButton(video.id, video.title, video.length);
+    button.addEventListener('click', () => {
+        playFrame(frame, `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`, video.title);
+    });
+    frame.appendChild(button);
+    card.appendChild(frame);
+    card.appendChild(el('p', 'vid-title', video.title));
+    card.appendChild(el('p', 'vid-meta', `${video.length} · ${video.date}`));
+    return card;
+}
+
+function playlistCard(playlist) {
+    const card = el('article', 'card vid vid-playlist');
+    const frame = el('div', 'vid-frame');
+    const button = thumbButton(playlist.thumb, playlist.title, '');
+    button.addEventListener('click', () => {
+        playFrame(frame, `https://www.youtube-nocookie.com/embed/videoseries?list=${playlist.id}&autoplay=1&rel=0&playsinline=1`, playlist.title);
+    });
+    frame.appendChild(button);
+    frame.appendChild(el('span', 'vid-badge', 'قائمة تشغيل'));
+    card.appendChild(frame);
+    card.appendChild(el('p', 'vid-title', playlist.title));
+    card.appendChild(el('p', 'vid-meta', `شغّل الوحدة كاملة ورا بعضها · ${arNum(playlist.count)} فيديو`));
+    return card;
+}
+
+function videoUnits() {
+    const units = [];
+    VIDEOS.forEach((video) => {
+        let unit = units.find((item) => item.name === video.unit);
+        if (!unit) {
+            unit = { name: video.unit, lessons: [] };
+            units.push(unit);
+        }
+        let lesson = unit.lessons.find((item) => item.name === video.lesson);
+        if (!lesson) {
+            lesson = { name: video.lesson, videos: [] };
+            unit.lessons.push(lesson);
+        }
+        lesson.videos.push(video);
+    });
+    return units;
 }
 
 function renderVideos() {
-    const recorded = recordedCount();
-    const total = EPISODES.length;
-
     const status = document.getElementById('videos-status');
     if (status) {
         status.textContent = '';
         const card = el('section', 'card videos-status');
         const head = el('div', 'progress-head');
-        head.appendChild(el('p', 'progress-title', 'حالة الحلقات'));
-        head.appendChild(el('span', 'unit-count', recordedLabel()));
+        head.appendChild(el('p', 'progress-title', 'على القناة'));
+        head.appendChild(el('span', 'unit-count', `${arNum(VIDEOS.length)} فيديو`));
         card.appendChild(head);
-        card.appendChild(progressBar(recorded, total));
-        card.appendChild(el('p', 'progress-hint', recorded === 0
-            ? 'الخطة خمس حلقات، ولسه مفيش حلقة مرفوعة على يوتيوب.'
-            : recorded >= total
-                ? 'كل الحلقات مرفوعة — دوس على لينك الحلقة عشان تفتحها.'
-                : `فاضل ${arNum(total - recorded)} حلقات، وأول ما تنزل هتلاقي لينكها هنا.`));
+        card.appendChild(el('p', 'progress-hint', 'الفيديوهات بتتفتح هنا على طول، من غير ما تسيب التطبيق. وكل حلقة جديدة بتنزل بتظهر في مكانها تحت.'));
         status.appendChild(card);
     }
 
     const host = document.getElementById('videos-list');
     host.textContent = '';
-    EPISODES.forEach((episode) => {
-        const card = el('article', 'card ep');
-        card.appendChild(el('span', 'ep-num', String(episode.n)));
-        const body = el('div');
-        const title = el('p', 'ep-title', episode.title);
-        title.appendChild(el('span', episode.recorded ? 'chip' : 'chip chip-soon', episode.recorded ? 'متسجل' : 'لسه بيتسجل'));
-        body.appendChild(title);
-        body.appendChild(el('p', 'ep-meta', `الحلقة ${episode.n} · ${episode.meta}`));
-        if (episode.url) {
-            const actions = el('div', 'link-actions');
-            const open = el('a', 'mini mini-open', 'شوف الحلقة');
-            open.href = episode.url;
-            open.target = '_blank';
-            open.rel = 'noopener noreferrer';
-            open.appendChild(onlineMark());
-            actions.appendChild(open);
-            body.appendChild(actions);
-        }
-        card.appendChild(body);
-        host.appendChild(card);
+
+    videoUnits().forEach((unit) => {
+        host.appendChild(el('p', 'group-title', unit.name));
+        PLAYLISTS.filter((playlist) => playlist.unit === unit.name).forEach((playlist) => {
+            host.appendChild(playlistCard(playlist));
+        });
+        unit.lessons.forEach((lesson) => {
+            host.appendChild(el('p', 'group-label', lesson.name));
+            lesson.videos.forEach((video) => {
+                host.appendChild(videoCard(video));
+            });
+        });
     });
 
     const callout = document.getElementById('videos-callout');
     if (callout) {
-        callout.textContent = recorded === 0
-            ? 'الحلقات لسه بتتسجل. أول ما تترفع على يوتيوب، لينك كل حلقة يظهر مكان «لسه بيتسجل» هنا.'
-            : recorded >= total
-                ? 'كل الحلقات جاهزة على يوتيوب.'
-                : 'اللي اتسجل لينكه ظاهر، والباقي بيتسجل.';
-    }
-
-    const legend = document.getElementById('videos-legend');
-    if (legend) {
-        legend.textContent = '';
-        legend.appendChild(onlineMark());
-        legend.appendChild(document.createTextNode('الحلقات بتفتح على يوتيوب، يعني محتاجة نت.'));
+        callout.textContent = '';
+        callout.appendChild(document.createTextNode('لو فيديو مش راضي يشتغل جوه التطبيق، افتحه من القناة على يوتيوب: '));
+        const link = el('a', 'inline-link', 'قناة مستر حامد');
+        link.href = CHANNEL_URL;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        callout.appendChild(link);
     }
 }
 
